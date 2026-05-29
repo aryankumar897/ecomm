@@ -1,0 +1,97 @@
+"use client";
+
+import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Paper, Typography, Box, Button } from "@mui/material";
+import { useDispatch } from "react-redux";
+
+import { createVariants } from "@/slice/variantSlice";
+
+import AttributeSelector from "@/components/dashboard/admin/Products/Create/AttributeSelector";
+import FormInput from "@/components/form/FormInput";
+import FormSelect from "@/components/form/FormSelect";
+import FormFileUpload from "@/components/form/FormFileUpload";
+
+// 🔥 generate combinations
+const generateCombinations = (selectedAttributes) => {
+  const entries = Object.entries(selectedAttributes);
+  if (!entries.length) return [];
+
+  return entries.reduce(
+    (acc, [attrId, values]) =>
+      acc.flatMap((a) =>
+        values.map((v) => [...a, { attribute: attrId, value: v }]),
+      ),
+    [[]],
+  );
+};
+
+const VariantPage = () => {
+ 
+  return (
+    <Paper sx={{ p: 3 }}>
+      <Typography variant="h6">Create Variants</Typography>
+
+      {/* Attribute Selector */}
+      <AttributeSelector onChange={handleAttributeChange} />
+
+      {/* Variants */}
+      {variants.map((v, i) => (
+        <Box key={i} sx={{ borderBottom: "1px solid #eee", py: 2 }}>
+          <Typography>
+            {v.attributes.map((a) => a.value).join(" / ")}
+          </Typography>
+
+          <FormInput
+            label="SKU"
+            value={v.sku}
+            onChange={(e) => handleChange(i, "sku", e.target.value)}
+            sx={{ mt: 1 }}
+          />
+
+          <FormInput
+            label="Price"
+            value={v.price}
+            onChange={(e) => handleChange(i, "price", Number(e.target.value))}
+            sx={{ mt: 1 }}
+          />
+
+          <FormInput
+            label="Special Price"
+            value={v.special_price}
+            onChange={(e) =>
+              handleChange(i, "special_price", Number(e.target.value))
+            }
+            sx={{ mt: 1 }}
+          />
+
+          <FormInput
+            label="Stock"
+            value={v.stock}
+            onChange={(e) => handleChange(i, "stock", Number(e.target.value))}
+            sx={{ mt: 1 }}
+          />
+
+          <FormSelect
+            label="Status"
+            value={v.status}
+            onChange={(e) => handleChange(i, "status", e.target.value)}
+            options={[
+              { label: "Active", value: "active" },
+              { label: "Inactive", value: "inactive" },
+            ]}
+            sx={{ mt: 1 }}
+          />
+
+          <FormFileUpload onChange={(ids) => handleMedia(i, ids)} />
+        </Box>
+      ))}
+
+      <Button variant="contained" sx={{ mt: 2 }} onClick={handleSubmit}>
+        Save Variants
+      </Button>
+    </Paper>
+  );
+};
+
+export default VariantPage;

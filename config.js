@@ -1,0 +1,48 @@
+require("dotenv").config();
+
+const DB_URI = process.env.DB_URI;
+
+const API = process.env.API;
+
+const CLIENT_URL = process.env.CLIENT_URL;
+
+const CLOUDINARY_CLOUD_NAME = process.env.CLOUDINARY_CLOUD_NAME;
+const CLOUDINARY_API_KEY = process.env.CLOUDINARY_API_KEY;
+const CLOUDINARY_API_SECRET = process.env.CLOUDINARY_API_SECRET;
+
+const GOOGLE_API_KEY = process.env.GOOGLE_API_KEY;
+
+const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
+
+const NEXTAUTH_SECRET = process.env.NEXTAUTH_SECRET;
+
+const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID;
+
+const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET;
+
+const PAYPAL_CLIENT_ID = process.env.PAYPAL_CLIENT_ID;
+const PAYPAL_CLIENT_SECRET = process.env.PAYPAL_CLIENT_SECRET;
+
+const GAMIL_USER = process.env.GAMIL_USER;
+const GMAIL_APP_PASS = process.env.GMAIL_APP_PASS;
+
+module.exports = {
+  DB_URI,
+  API,
+  CLIENT_URL,
+
+  CLOUDINARY_CLOUD_NAME,
+  CLOUDINARY_API_KEY,
+  CLOUDINARY_API_SECRET,
+  GOOGLE_API_KEY,
+  GOOGLE_CLIENT_SECRET,
+
+  NEXTAUTH_SECRET,
+  RAZORPAY_KEY_ID,
+  RAZORPAY_KEY_SECRET,
+  PAYPAL_CLIENT_ID,
+
+  PAYPAL_CLIENT_SECRET,
+  GAMIL_USER,
+  GMAIL_APP_PASS,
+};
